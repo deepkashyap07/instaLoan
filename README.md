@@ -286,9 +286,9 @@ Create another Render Web Service from the same GitHub repo.
 Use these settings:
 
 ```text
+Runtime: Docker
 Root Directory: backend
-Build Command: ./mvnw -DskipTests package
-Start Command: java -jar target/backend-0.0.1-SNAPSHOT.jar
+Dockerfile Path: ./Dockerfile
 ```
 
 Set these Render environment variables:

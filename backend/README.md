@@ -81,12 +81,12 @@ Run tests:
 
 ## Deployment
 
-For Render, use:
+For Render, use Docker:
 
 ```text
+Runtime: Docker
 Root Directory: backend
-Build Command: ./mvnw -DskipTests package
-Start Command: java -jar target/backend-0.0.1-SNAPSHOT.jar
+Dockerfile Path: ./Dockerfile
 ```
 
 Set environment variables:
