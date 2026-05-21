@@ -267,6 +267,12 @@ Build Command: pip install -r requirements.txt
 Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
+Set this environment variable if Render does not pick up `ai-service/.python-version`:
+
+```env
+PYTHON_VERSION=3.12.7
+```
+
 After deploy, copy the service URL:
 
 ```text

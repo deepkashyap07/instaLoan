@@ -72,6 +72,14 @@ Build Command: pip install -r requirements.txt
 Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
+If Render uses Python 3.14 and dependency installation fails, set this Render environment variable:
+
+```env
+PYTHON_VERSION=3.12.7
+```
+
+This service also includes `.python-version` with `3.12.7`.
+
 ## Test The API
 
 ```bash
