@@ -44,10 +44,12 @@ export default function AppShell() {
             <LayoutDashboard size={18} />
             Dashboard
           </NavLink>
-          <NavLink to="/apply-loan">
-            <CreditCard size={18} />
-            Apply Loan
-          </NavLink>
+          {user?.role !== "ADMIN" && (
+            <NavLink to="/apply-loan">
+              <CreditCard size={18} />
+              Apply Loan
+            </NavLink>
+          )}
           <NavLink to="/notifications">
             <Bell size={18} />
             Notifications

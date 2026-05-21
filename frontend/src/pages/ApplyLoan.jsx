@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 import api from "../services/api.js";
+import { getCurrentUser } from "../services/auth.js";
 
 export default function ApplyLoan() {
   const navigate = useNavigate();
+  const user = getCurrentUser();
   const [form, setForm] = useState({
     amount: "",
     purpose: "",
@@ -18,6 +20,10 @@ export default function ApplyLoan() {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  if (user?.role === "ADMIN") {
+    return <Navigate to="/admin" replace />;
+  }
 
   function updateField(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -38,7 +44,11 @@ export default function ApplyLoan() {
       });
       navigate("/dashboard");
     } catch (err) {
-      setError("Loan submission failed. Confirm backend and AI service are running.");
+      if (err.response?.status === 403) {
+        setError("Loan submission is available only for borrower accounts. Please sign in with a borrower account.");
+      } else {
+        setError("Loan submission failed. Confirm backend and AI service are running.");
+      }
     } finally {
       setLoading(false);
     }
